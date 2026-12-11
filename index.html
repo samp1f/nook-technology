@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nook Technology | Domotización Inteligente</title>
+  <style>
+    /* =====================================================================
+       PALETA EXACTA DE LA PRESENTACIÓN POWERPOINT (DEGRADADO PETRÓLEO -> AZUL -> MAGENTA)
+       ===================================================================== */
+    :root {
+      --petrol-dark: #073B4C;
+      --petrol-mid: #064663;
+      --royal-navy: #0A1931;
+      --royal-blue: #102A68;
+      --magenta-deep: #4A0E4E;
+      --magenta-vivid: #8A1580;
+      --magenta-neon: #F72585;
+      --cyan-neon: #00F5D4;
+      --cyan-sky: #38BDF8;
+      --glass-bg: rgba(10, 22, 48, 0.72);
+      --glass-card: rgba(13, 28, 62, 0.65);
+      --border-light: rgba(56, 189, 248, 0.25);
+      --border-glow: rgba(0, 245, 212, 0.55);
+      --text-white: #FFFFFF;
+      --text-soft: #E2E8F0;
+      --text-muted: #94A3B8;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 12px 32px rgba(4, 10, 26, 0.45);
+      --glow-cyan: 0 0 22px rgba(0, 245, 212, 0.28);
+      --glow-magenta: 0 0 24px rgba(247, 37, 133, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--text-white);
+      background-color: var(--royal-navy);
+    }
+
+    /* Fondo fijo diagonal idéntico a la diapositiva 1 */
+    body {
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(7, 59, 76, 0.95) 0%, transparent 48%),
+        radial-gradient(circle at 100% 35%, rgba(181, 23, 158, 0.75) 0%, transparent 52%),
+        radial-gradient(circle at 85% 95%, rgba(138, 21, 128, 0.85) 0%, transparent 50%),
+        linear-gradient(135deg, #073B4C 0%, #102A68 48%, #4A0E4E 82%, #8A1580 100%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    /* Tipografía y Encabezados Limpios */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan-neon);
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow-magenta {
+      color: #FF85C0;
+      background: rgba(247, 37, 133, 0.16);
+      border-color: rgba(247, 37, 133, 0.45);
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 800;
+      line-height: 1.18;
+      color: #FFFFFF;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.75rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-head p {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      opacity: 0.9;
+    }
+
+    /* Tarjetas Glassmorphism Limpias */
+    .card {
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-glow);
+      box-shadow: var(--shadow-card), var(--glow-cyan);
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan-neon), var(--cyan-sky));
+      color: #051626;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+    }
+
+    .btn-magenta {
+      background: linear-gradient(135deg, var(--magenta-neon), var(--magenta-vivid));
+      color: #FFFFFF;
+      box-shadow: var(--glow-magenta);
+    }
+
+    .btn-magenta:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .btn-glass:hover {
+      background: rgba(0, 245, 212, 0.14);
+      border-color: var(--cyan-neon);
+    }
+
+    /* =====================================================================
+       1. HEADER & SELECTOR DE PERFIL DE LECTURA
+       ===================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(8, 19, 44, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 245, 212, 0.22);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #FFF;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan-neon), var(--magenta-neon));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-name span {
+      color: var(--cyan-neon);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan-neon);
+    }
+
+    /* Selector de Perfil (Público vs Inversionistas) */
+    .profile-pills {
+      display: inline-flex;
+      background: rgba(5, 13, 30, 0.75);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .profile-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.36rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .profile-btn.active {
+      background: linear-gradient(135deg, var(--cyan-neon), var(--cyan-sky));
+      color: #051626;
+    }
+
+    .mobile-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      color: var(--cyan-neon);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: rgba(8, 19, 44, 0.97);
+      padding: 1rem 1.25rem 1.35rem;
+      border-bottom: 1px solid rgba(0, 245, 212, 0.25);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* =====================================================================
+       2. HERO (ESTÉTICA DIAPOSITIVA 1 + SIMULADOR INTERACTIVO)
+       ===================================================================== */
+    .hero {
+      padding-top: 7.2rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    /* Título estilo contorno cian neón + relleno luminoso como en la Diapositiva 1 */
+    .slide-title {
+      font-size: clamp(2rem, 4.1vw, 3.25rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+      color: #FFFFFF;
+      text-shadow: 0 0 24px rgba(0, 245, 212, 0.35);
+    }
+
+    .slide-title span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--cyan-neon);
+      text-shadow: 0 0 18px rgba(0, 245, 212, 0.4);
+    }
+
+    .slide-brand-tag {
+      display: inline-block;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      border-bottom: 2px solid var(--magenta-neon);
+      padding-bottom: 0.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-sub {
+      font-size: 1.04rem;
+      color: var(--text-soft);
+      margin-bottom: 1.5rem;
+      max-width: 560px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      opacity: 0.9;
+    }
+
+    .hero-badges span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Simulador Interactivo de Hogar Inteligente */
+    .sim-panel {
+      background: rgba(8, 20, 48, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(0, 245, 212, 0.45);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card), var(--glow-cyan);
+    }
+
+    .sim-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      background: rgba(0, 245, 212, 0.12);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-neon);
+      box-shadow: 0 0 8px var(--cyan-neon);
+    }
+
+    .sim-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .sim-kpi-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sim-kpi-box small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .sim-kpi-box strong {
+      font-size: 1.15rem;
+      color: var(--cyan-neon);
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .device-tile {
+      background: rgba(5, 13, 30, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 0.75rem 0.85rem;
+      cursor: pointer;
+      text-align: left;
+      color: #FFF;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .device-tile.active {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.16), rgba(56, 189, 248, 0.12));
+      border-color: var(--cyan-neon);
+    }
+
+    .device-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .pill-state {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+    }
+
+    .device-tile.active .pill-state {
+      background: var(--cyan-neon);
+      color: #051626;
+    }
+
+    .device-tile strong {
+      font-size: 0.84rem;
+      display: block;
+    }
+
+    .device-tile small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .alexa-strip {
+      background: linear-gradient(90deg, rgba(16, 42, 104, 0.85), rgba(138, 21, 128, 0.75));
+      border: 1px solid rgba(247, 37, 133, 0.45);
+      border-radius: 14px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .alexa-strip span {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #FFF;
+    }
+
+    /* =====================================================================
+       GRIDS Y FILOSOFÍA
+       ===================================================================== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.2), rgba(247, 37, 133, 0.2));
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.85rem;
+      color: var(--cyan-neon);
+    }
+
+    .mv-card {
+      border-left: 4px solid var(--cyan-neon);
+    }
+
+    .mv-card.vision {
+      border-left-color: var(--magenta-neon);
+    }
+
+    /* =====================================================================
+       4. PAQUETES INTERACTIVOS Y CUPÓN -$300
+       ===================================================================== */
+    .hero-package {
+      background: linear-gradient(135deg, rgba(7, 59, 76, 0.85), rgba(16, 42, 104, 0.85), rgba(138, 21, 128, 0.75));
+      border: 1.5px solid var(--cyan-neon);
+      border-radius: var(--radius-xl);
+      padding: 1.85rem;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 1.75rem;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow-card), var(--glow-cyan);
+    }
+
+    .hero-pkg-price {
+      background: rgba(5, 13, 30, 0.72);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      text-align: center;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-soft);
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--cyan-neon);
+      color: #051626;
+      border-color: var(--cyan-neon);
+    }
+
+    .coupon-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: rgba(247, 37, 133, 0.15);
+      border: 1px dashed var(--magenta-neon);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .switch {
+      width: 46px;
+      height: 25px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      padding: 3px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .switch.on {
+      background: var(--magenta-neon);
+      justify-content: flex-end;
+    }
+
+    .switch-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #FFF;
+    }
+
+    .pkg-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge-alexa {
+      background: rgba(0, 245, 212, 0.16);
+      color: var(--cyan-neon);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+    }
+
+    .badge-noalexa {
+      background: rgba(247, 37, 133, 0.16);
+      color: #FF99C8;
+      border: 1px solid rgba(247, 37, 133, 0.4);
+    }
+
+    .pkg-bullets {
+      list-style: none;
+      margin: 0.85rem 0 1.25rem;
+      font-size: 0.83rem;
+      color: var(--text-soft);
+    }
+
+    .pkg-bullets li {
+      padding: 0.25rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .pkg-bullets li::before {
+      content: "•";
+      color: var(--cyan-neon);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    /* =====================================================================
+       5. SECCIÓN INVERSIONISTAS Y FINANZAS (VISUAL Y DIGERIBLE)
+       ===================================================================== */
+    .kpi-card {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan-neon), var(--magenta-neon));
+    }
+
+    .kpi-val {
+      font-size: 1.75rem;
+      font-weight: 900;
+      margin: 0.3rem 0;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-trigger {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-soft);
+      padding: 0.65rem 1.15rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-trigger.active {
+      background: linear-gradient(135deg, var(--cyan-neon), var(--cyan-sky));
+      color: #051626;
+      border-color: transparent;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Barras Visuales Financieras */
+    .bar-row {
+      margin-bottom: 1rem;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan-neon), var(--magenta-neon));
+    }
+
+    .fin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .fin-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .fin-table tr.total td {
+      font-weight: 800;
+      color: var(--cyan-neon);
+      background: rgba(0, 245, 212, 0.08);
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       6. ARQUITECTURA ORGANIZACIONAL Y PROCESO ADMINISTRATIVO (RESUMIDO)
+       ===================================================================== */
+    .bullet-clean {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+
+    .bullet-clean li {
+      padding: 0.35rem 0;
+      padding-left: 1.15rem;
+      position: relative;
+    }
+
+    .bullet-clean li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--cyan-neon);
+      font-weight: 800;
+    }
+
+    .pdca-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+
+    .pdca-step {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFF;
+      padding: 0.75rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pdca-step.active {
+      background: linear-gradient(135deg, var(--magenta-neon), var(--magenta-vivid));
+      border-color: transparent;
+      box-shadow: var(--glow-magenta);
+    }
+
+    /* =====================================================================
+       MODAL & TOAST
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(4, 10, 24, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(155deg, #092536, #102A68, #3D0E47);
+      border: 1.5px solid var(--cyan-neon);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 440px;
+      padding: 1.75rem;
+      position: relative;
+      box-shadow: var(--shadow-card), var(--glow-cyan);
+    }
+
+    .modal-x {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFF;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .field {
+      margin-bottom: 0.85rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--text-soft);
+    }
+
+    .input {
+      width: 100%;
+      background: rgba(5, 13, 30, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 0.68rem 0.85rem;
+      color: #FFF;
+      font-size: 0.88rem;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--cyan-neon);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 3000;
+      background: rgba(8, 22, 48, 0.95);
+      border: 1px solid var(--cyan-neon);
+      border-radius: 14px;
+      padding: 0.9rem 1.15rem;
+      max-width: 340px;
+      box-shadow: var(--shadow-card), var(--glow-cyan);
+      display: none;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+
+    .toast.show {
+      display: flex;
+      animation: fadeUp 0.2s ease;
+    }
+
+    /* =====================================================================
+       EXPEDIENTE EJECUTIVO Y FINANCIERO BAJO DEMANDA (DRAWER MODAL AMPLIO)
+       ===================================================================== */
+    .exec-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: rgba(4, 10, 24, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .exec-overlay.open {
+      display: flex;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .exec-shell {
+      width: 100%;
+      max-width: 1080px;
+      height: 88vh;
+      max-height: 860px;
+      background: linear-gradient(155deg, #072638 0%, #0C1E4A 52%, #330C42 100%);
+      border: 1.5px solid var(--cyan-neon);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card), var(--glow-cyan);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .exec-header {
+      padding: 1.15rem 1.5rem;
+      background: rgba(5, 13, 30, 0.72);
+      border-bottom: 1px solid rgba(0, 245, 212, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .exec-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.75rem 1.5rem;
+      background: rgba(8, 20, 48, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .exec-tab-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-soft);
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .exec-tab-btn.active {
+      background: linear-gradient(135deg, var(--cyan-neon), var(--cyan-sky));
+      color: #051626;
+      border-color: transparent;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .exec-tab-btn.magenta.active {
+      background: linear-gradient(135deg, var(--magenta-neon), var(--magenta-vivid));
+      color: #FFFFFF;
+      box-shadow: var(--glow-magenta);
+    }
+
+    .exec-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .exec-panel {
+      display: none;
+    }
+
+    .exec-panel.active {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    /* Organigrama Visual Limpio */
+    .org-box {
+      background: rgba(5, 13, 30, 0.75);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+    }
+
+    .org-line-v {
+      width: 2px;
+      height: 22px;
+      background: var(--cyan-neon);
+      margin: 0 auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      background: rgba(0, 245, 212, 0.12);
+      color: var(--cyan-neon);
+      font-weight: 800;
+      border-bottom: 1px solid rgba(0, 245, 212, 0.3);
+    }
+
+    .data-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-soft);
+      vertical-align: top;
+    }
+
+    .be-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .be-result {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.15), rgba(247, 37, 133, 0.15));
+      border: 1px solid var(--cyan-neon);
+      border-radius: 14px;
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       RESPONSIVE
+       ===================================================================== */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .mobile-btn { display: flex; }
+      .hero-grid, .hero-package { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .grid-4, .grid-3, .grid-2, .pdca-pills, .sim-controls, .be-grid, .be-result {
+        grid-template-columns: 1fr;
+      }
+      .profile-pills { display: none; }
+      .exec-shell { height: 92vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. HEADER & SELECTOR DE PERFIL DE LECTURA
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#051626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </div>
+        <div class="brand-name">NOOK <span>TECHNOLOGY</span></div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#filosofia">Propuesta</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#inversionistas">Inversionistas</a>
+        <a href="#organizacion">Empresa y Proceso</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <div class="profile-pills" role="group" aria-label="Modo de lectura">
+          <button type="button" class="profile-btn active" data-mode="all">Vista General</button>
+          <button type="button" class="profile-btn" data-mode="hogares">Clientes y Hogares</button>
+          <button type="button" class="profile-btn" data-mode="inversores">Inversionistas</button>
+        </div>
+        <button type="button" class="btn btn-cyan" id="btnOpenExecHeader" style="padding: 0.44rem 0.85rem; font-size: 0.76rem; border-radius: 999px;">
+          📂 Expediente Ejecutivo
+        </button>
+        <button type="button" class="mobile-btn" id="mobileToggle" aria-label="Menú">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#filosofia">Propuesta de Valor y Filosofía</a>
+      <a href="#paquetes">Paquetes y Cupón -$300</a>
+      <a href="#inversionistas">Finanzas e Inversionistas</a>
+      <a href="#organizacion">Organización y Proceso Administrativo</a>
+      <a href="#equipo">Equipo Fundador (UMSNH)</a>
+      <a href="#contacto">Contacto Directo</a>
+      <button type="button" class="btn btn-cyan" id="btnOpenExecMobile" style="margin-top: 0.35rem;">📂 Abrir Expediente Ejecutivo Completo</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO ESTILO DIAPOSITIVA 1 + SIMULADOR INTERACTIVO
+       ===================================================================== -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Morelia, Michoacán · Hogares, Empresas y Espacios Públicos</span>
+        <h1 class="slide-title">
+          DOMOTIZACIÓN DE
+          <span>UNA CASA INTELIGENTE</span>
+        </h1>
+        <div class="slide-brand-tag">Nook Technology · Haz tu vida más sencilla</div>
+
+        <p class="hero-sub">
+          Sin tecnicismos ni ventas innecesarias. Controla iluminación, clima, cámaras, accesos y bombas de agua desde tu celular o con comandos de voz de <strong>Alexa</strong>.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#paquetes" class="btn btn-cyan">Ver Paquetes y Cupón -$300</a>
+          <a href="#inversionistas" class="btn btn-magenta">Resumen para Inversionistas</a>
+        </div>
+
+        <div class="hero-badges">
+          <span>✓ Equipo + Instalación + App</span>
+          <span>✓ Sin rentas mensuales</span>
+          <span>✓ Garantía por escrito</span>
+        </div>
+      </div>
+
+      <!-- Simulador Interactivo de Hogar Inteligente -->
+      <div class="sim-panel">
+        <div class="sim-top">
+          <div>
+            <strong style="font-size: 0.98rem; display: block;">Panel Interactivo Nook Home</strong>
+            <small style="color: var(--cyan-neon); font-size: 0.74rem;">Toca los dispositivos para probar el control</small>
+          </div>
+          <span class="online-badge"><span class="dot-live"></span> En línea</span>
+        </div>
+
+        <div class="sim-kpis">
+          <div class="sim-kpi-box">
+            <small>Consumo en tiempo real</small>
+            <strong id="simWatts">140 W</strong>
+          </div>
+          <div class="sim-kpi-box">
+            <small>Ahorro mensual estimado</small>
+            <strong id="simSave" style="color: #FF85C0;">$420 MXN (26%)</strong>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <button type="button" class="device-tile active" id="tileLight">
+            <div class="device-tile-top">
+              <span>💡</span>
+              <span class="pill-state" id="stLight">ON</span>
+            </div>
+            <div>
+              <strong>Iluminación LED</strong>
+              <small id="subLight">Escena cálida 70%</small>
+            </div>
+          </button>
+
+          <button type="button" class="device-tile active" id="tileClimate">
+            <div class="device-tile-top">
+              <span>❄️</span>
+              <span class="pill-state" id="stClimate">ON</span>
+            </div>
+            <div>
+              <strong>Clima Eco</strong>
+              <small id="subClimate">23°C Automático</small>
+            </div>
+          </button>
+
+          <button type="button" class="device-tile" id="tilePump">
+            <div class="device-tile-top">
+              <span>💧</span>
+              <span class="pill-state" id="stPump">OFF</span>
+            </div>
+            <div>
+              <strong>Bomba de Agua</strong>
+              <small id="subPump">Tinaco al 90%</small>
+            </div>
+          </button>
+
+          <button type="button" class="device-tile active" id="tileAlarm">
+            <div class="device-tile-top">
+              <span>🛡️</span>
+              <span class="pill-state" id="stAlarm">ON</span>
+            </div>
+            <div>
+              <strong>Cámaras y Alarma</strong>
+              <small id="subAlarm">Perímetro activo</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="alexa-strip">
+          <span id="alexaText">🎙️ “Alexa, activa modo ahorro nocturno”</span>
+          <button type="button" class="btn btn-cyan" id="btnAlexaTest" style="padding: 0.42rem 0.75rem; font-size: 0.74rem;">
+            Probar Voz
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. PROPUESTA DE VALOR, FILOSOFÍA, MISIÓN Y VISIÓN
+       ===================================================================== -->
+  <section id="filosofia" class="sec-hogares">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nuestra Filosofía</span>
+        <h2>Tecnología práctica, cercana y accesible para todos</h2>
+        <p>Diseñamos soluciones a la medida para familias, adultos mayores, oficinas y comercios.</p>
+      </div>
+
+      <!-- 4 Pilares -->
+      <div class="grid-4" style="margin-bottom: 2rem;">
+        <div class="card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Comodidad</h3>
+          <p style="font-size: 0.84rem; color: var(--text-soft);">Automatiza rutinas diarias de iluminación, clima y equipos con un toque o comando de voz.</p>
+        </div>
+
+        <div class="card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Eficiencia Energética</h3>
+          <p style="font-size: 0.84rem; color: var(--text-soft);">Evita fugas de energía y reduce tu recibo de luz mediante horarios y control inteligente.</p>
+        </div>
+
+        <div class="card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Seguridad</h3>
+          <p style="font-size: 0.84rem; color: var(--text-soft);">Monitorea cámaras, accesos y sensores en tiempo real desde cualquier lugar del mundo.</p>
+        </div>
+
+        <div class="card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Accesibilidad Inclusiva</h3>
+          <p style="font-size: 0.84rem; color: var(--text-soft);">Controles sencillos y comandos de voz diseñados para familias, adultos mayores y personas con discapacidad.</p>
+        </div>
+      </div>
+
+      <!-- Misión y Visión Sintetizadas -->
+      <div class="grid-2">
+        <div class="card mv-card">
+          <span class="eyebrow">Misión</span>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.4rem;">Espacios más seguros, cómodos y eficientes</h3>
+          <p style="font-size: 0.88rem; color: var(--text-soft);">
+            Diseñar, instalar y dar mantenimiento a sistemas de domótica accesibles y confiables en nuestra región, con tecnología fácil de usar y asesoría cercana.
+          </p>
+        </div>
+
+        <div class="card mv-card vision">
+          <span class="eyebrow eyebrow-magenta">Visión a 5 Años</span>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.4rem;">Líderes en domótica y energía solar en el occidente</h3>
+          <p style="font-size: 0.88rem; color: var(--text-soft);">
+            Consolidarnos como la empresa más reconocida en Michoacán y estados vecinos, integrando canales digitales, soluciones solares y respaldo técnico continuo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. CATÁLOGO DE PAQUETES Y PROMOCIONES INTERACTIVOS
+       ===================================================================== -->
+  <section id="paquetes" class="sec-hogares">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow eyebrow-magenta">Precios Claros · Instalación Incluida</span>
+        <h2>Paquetes de Domótica y Promociones</h2>
+        <p>Elige el paquete ideal para tu espacio y activa tu cupón de lanzamiento de $300.00 MXN.</p>
+      </div>
+
+      <!-- Paquete Completo $2,800 MXN -->
+      <div class="hero-package">
+        <div>
+          <span class="eyebrow">Paquete Completo · Solución 3 en 1</span>
+          <h3 style="font-size: 1.55rem; margin-bottom: 0.45rem;">Automatización Integral Llave en Mano</h3>
+          <p style="font-size: 0.9rem; color: var(--text-soft); margin-bottom: 0.9rem;">
+            Incluye <strong>equipo inteligente, instalación profesional y configuración completa</strong> con control 24/7 desde tu app móvil para lograr comodidad, seguridad y ahorro energético.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; font-size: 0.76rem; font-weight: 700;">
+            <span style="background: rgba(0,245,212,0.16); color: var(--cyan-neon); padding: 0.3rem 0.7rem; border-radius: 8px;">Apagadores + Focos + Conectores</span>
+            <span style="background: rgba(0,245,212,0.16); color: var(--cyan-neon); padding: 0.3rem 0.7rem; border-radius: 8px;">Soporte 24/7</span>
+            <span style="background: rgba(0,245,212,0.16); color: var(--cyan-neon); padding: 0.3rem 0.7rem; border-radius: 8px;">Garantía por escrito</span>
+          </div>
+        </div>
+        <div class="hero-pkg-price">
+          <small style="color: var(--text-soft); font-weight: 700; text-transform: uppercase;">Inversión Total</small>
+          <div style="font-size: 2.2rem; font-weight: 900; color: var(--cyan-neon); margin: 0.25rem 0;">$2,800.00</div>
+          <small style="display: block; color: var(--text-muted); margin-bottom: 0.9rem;">MXN · Pago único</small>
+          <button type="button" class="btn btn-cyan" style="width: 100%;" data-quote="Paquete Completo 3 en 1" data-price="2800">
+            Cotizar este paquete
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros + Interruptor Cupón -$300 -->
+      <div class="filter-toolbar">
+        <div class="filter-group" role="group" aria-label="Filtrar paquetes">
+          <button type="button" class="filter-btn active" data-filter="all">Todos (6)</button>
+          <button type="button" class="filter-btn" data-filter="alexa">Con Alexa (3)</button>
+          <button type="button" class="filter-btn" data-filter="noalexa">Sin Alexa (3)</button>
+        </div>
+
+        <div class="coupon-toggle-wrap">
+          <span style="font-size: 0.8rem; font-weight: 800; color: #FFF;" id="couponLabel">🎟️ Cupón -$300.00 MXN</span>
+          <button type="button" class="switch" id="couponSwitch" aria-label="Activar cupón de 300 pesos">
+            <span class="switch-dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Dinámico de los 6 Paquetes -->
+      <div class="grid-3" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. SECCIÓN PARA EMPRESARIOS E INVERSIONISTAS (MODELO Y FINANZAS)
+       ===================================================================== -->
+  <section id="inversionistas" class="sec-inversores">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Para Empresarios e Inversionistas</span>
+        <h2>Modelo de Negocio y Desempeño Financiero</h2>
+        <p>Proyección real del primer periodo operativo (01 Dic 2026 – 01 Ene 2027) con alta rentabilidad y bajo endeudamiento.</p>
+      </div>
+
+      <!-- 4 KPIs Principales -->
+      <div class="grid-4" style="margin-bottom: 2rem;">
+        <div class="card kpi-card">
+          <small style="color: var(--text-muted); font-weight: 700;">ACTIVOS TOTALES</small>
+          <div class="kpi-val">$43,120.00</div>
+          <small style="color: var(--cyan-neon);">MXN · Solidez patrimonial</small>
+        </div>
+        <div class="card kpi-card">
+          <small style="color: var(--text-muted); font-weight: 700;">CAPITAL CONTABLE</small>
+          <div class="kpi-val" style="color: var(--cyan-neon);">$41,870.00</div>
+          <small style="color: var(--text-soft);">97.1% recursos propios</small>
+        </div>
+        <div class="card kpi-card">
+          <small style="color: var(--text-muted); font-weight: 700;">INGRESOS NETOS</small>
+          <div class="kpi-val">$25,470.00</div>
+          <small style="color: var(--text-soft);">Ventas + 8 instalaciones</small>
+        </div>
+        <div class="card kpi-card">
+          <small style="color: var(--text-muted); font-weight: 700;">UTILIDAD NETA PROV.</small>
+          <div class="kpi-val" style="color: #FF85C0;">$13,489.00</div>
+          <small style="color: var(--cyan-neon);">~53% Margen neto</small>
+        </div>
+      </div>
+
+      <!-- Pestañas Financieras y Estratégicas -->
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-trigger active" data-fintab="resumen">Resumen Ejecutivo y OKRs</button>
+        <button type="button" class="tab-trigger" data-fintab="balance">Balance General ($43,120)</button>
+        <button type="button" class="tab-trigger" data-fintab="resultados">Estado de Resultados ($13,489)</button>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 1.75rem;">
+        <button type="button" class="btn btn-cyan" data-open-exec="finanzas">
+          📊 Ver Estados Financieros y Contabilidad Completa
+        </button>
+        <button type="button" class="btn btn-magenta" data-open-exec="inversion">
+          🧮 Punto de Equilibrio, Porcientos Integrales y Presupuesto
+        </button>
+      </div>
+
+      <!-- Vista 1: Resumen Ejecutivo -->
+      <div class="tab-view active" id="fintab-resumen">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size: 1.15rem; margin-bottom: 1rem; color: var(--cyan-neon);">Estructura Financiera Visual</h3>
+            <div class="bar-row">
+              <div class="bar-label"><span>Ingresos Netos (Ventas + Instalaciones)</span><span>$25,470.00</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Utilidad Bruta (93.8%)</span><span>$23,900.00</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Utilidad de Operación (78.1%)</span><span>$19,890.00</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 78%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label"><span>Utilidad Neta Provisional (Después de ISR 30%)</span><span>$13,489.00</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width: 53%;"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem; color: #FF85C0;">Estrategia de Crecimiento & OKRs</h3>
+            <ul class="bullet-clean">
+              <li><strong>Escalabilidad sin deuda bancaria:</strong> $0 en préstamos a largo plazo; pasivo mínimo de $1,250 por anticipos de clientes.</li>
+              <li><strong>Lanzamiento con Startups (18 Dic 2026):</strong> Despliegue inicial en startups locales y redes sociales para validar gestión de OKRs en la App.</li>
+              <li><strong>Doble vía de ingresos:</strong> Comercialización de hardware inteligente + servicios técnicos de instalación ($2,500 por proyecto) y mantenimiento.</li>
+              <li><strong>Expansión regional:</strong> Alianzas con arquitectos, constructoras e integración futura de sistemas fotovoltaicos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista 2: Balance General -->
+      <div class="tab-view" id="fintab-balance">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--cyan-neon);">Activos ($43,120.00 MXN)</h3>
+            <table class="fin-table">
+              <tbody>
+                <tr><td><strong>Circulante:</strong> Caja ($5,000) + Bancos ($1,500) + Clientes ($1,850) + Materiales ($850)</td><td class="num">$9,200.00</td></tr>
+                <tr><td><strong>Fijo:</strong> Equipo de Cómputo ($22,500) + Mobiliario ($7,300) + Herramientas ($2,870)</td><td class="num">$32,670.00</td></tr>
+                <tr><td><strong>Diferido:</strong> Pagos Anticipados</td><td class="num">$1,250.00</td></tr>
+                <tr class="total"><td>TOTAL DE ACTIVOS</td><td class="num">$43,120.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: #FF85C0;">Pasivos y Capital Contable</h3>
+            <table class="fin-table">
+              <tbody>
+                <tr><td><strong>Pasivo Circulante y Fijo:</strong> Proveedores, Acreedores y Préstamos</td><td class="num">$0.00</td></tr>
+                <tr><td><strong>Pasivo Diferido:</strong> Anticipo a Clientes</td><td class="num">$1,250.00</td></tr>
+                <tr><td><strong>Capital Contable:</strong> Aportación y patrimonio de socios</td><td class="num">$41,870.00</td></tr>
+                <tr class="total"><td>TOTAL PASIVO + CAPITAL</td><td class="num">$43,120.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista 3: Estado de Resultados -->
+      <div class="tab-view" id="fintab-resultados">
+        <div class="card">
+          <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--cyan-neon);">Estado de Resultados (01 Dic 2026 – 01 Ene 2027)</h3>
+          <table class="fin-table">
+            <tbody>
+              <tr><td>Ventas brutas ($14,739) menos Devoluciones ($1,430) y Descuentos ($7,839)</td><td class="num">$5,470.00</td></tr>
+              <tr><td>Ingresos por instalaciones (8 proyectos × $2,500.00)</td><td class="num">$20,000.00</td></tr>
+              <tr class="total"><td>INGRESOS NETOS</td><td class="num">$25,470.00</td></tr>
+              <tr><td>(-) Costo de ventas (Materiales, Alexa y configuración externa)</td><td class="num">-$1,570.00</td></tr>
+              <tr><td><strong>Utilidad Bruta</strong></td><td class="num"><strong>$23,900.00</strong></td></tr>
+              <tr><td>(-) Gastos de operación (Venta $3,200 + Administrativos $810) y Otros ($620)</td><td class="num">-$4,630.00</td></tr>
+              <tr><td><strong>Utilidad antes de impuestos</strong></td><td class="num"><strong>$19,270.00</strong></td></tr>
+              <tr><td>(-) ISR estimado (30%)</td><td class="num">-$5,781.00</td></tr>
+              <tr class="total"><td>UTILIDAD NETA PROVISIONAL</td><td class="num">$13,489.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. ARQUITECTURA ORGANIZACIONAL Y PROCESO ADMINISTRATIVO (SINTETIZADO)
+       ===================================================================== -->
+  <section id="organizacion" class="sec-inversores">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow eyebrow-magenta">Gestión Empresarial</span>
+        <h2>Organización y Proceso Administrativo</h2>
+        <p>Estructura ágil y horizontal respaldada por normas técnicas, legales y mejora continua.</p>
+        <div style="margin-top: 1.15rem;">
+          <button type="button" class="btn btn-cyan" data-open-exec="foda">
+            🗂️ Ver Proceso Administrativo Completo (FODA, Org, RH, Dirección y Control)
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-trigger active" data-admtab="foda">Análisis FODA</button>
+        <button type="button" class="tab-trigger" data-admtab="areas">4 Áreas y Organigrama</button>
+        <button type="button" class="tab-trigger" data-admtab="rh">Talento Humano (LFT/IMSS)</button>
+        <button type="button" class="tab-trigger" data-admtab="control">Dirección, Control y PDCA</button>
+      </div>
+
+      <!-- Tab 1: FODA -->
+      <div class="tab-view active" id="admtab-foda">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="color: var(--cyan-neon); font-size: 1.05rem; margin-bottom: 0.6rem;">Fortalezas y Oportunidades</h3>
+            <ul class="bullet-clean">
+              <li><strong>Equipo multidisciplinario:</strong> 4 Ing. Electricistas y 2 Ing. Electrónicos con dominio de hardware, redes y apps.</li>
+              <li><strong>Servicio llave en mano:</strong> Diseño, instalación en inmuebles existentes, app y garantía escrita.</li>
+              <li><strong>Mercado en expansión:</strong> Alta demanda de seguridad residencial y ahorro energético en hogares y comercios.</li>
+              <li><strong>Alianzas estratégicas:</strong> Colaboración con constructoras, arquitectos y canales digitales.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="color: #FF85C0; font-size: 1.05rem; margin-bottom: 0.6rem;">Riesgos Mitigados (Debilidades y Amenazas)</h3>
+            <ul class="bullet-clean">
+              <li><strong>Posicionamiento inicial:</strong> Superado mediante paquetes escalonados accesibles y pruebas reales en sitio.</li>
+              <li><strong>Cadena de suministro:</strong> Selección de proveedores certificados y control preventivo de inventarios.</li>
+              <li><strong>Obsolescencia tecnológica:</strong> Capacitación continua en nuevos protocolos IoT y energía solar.</li>
+              <li><strong>Seguridad en campo:</strong> Protocolos estrictos de resguardo de herramientas y vehículos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: 4 Áreas y Organigrama -->
+      <div class="tab-view" id="admtab-areas">
+        <div class="card" style="margin-bottom: 1.25rem; text-align: center;">
+          <span class="eyebrow">Diseño Vertical y Horizontal Sin Burocracia</span>
+          <p style="font-size: 0.88rem; color: var(--text-soft); max-width: 760px; margin: 0 auto;">
+            Los <strong>6 socios fundadores</strong> operan en una estructura plana donde las decisiones estratégicas son conjuntas y las <strong>4 áreas funcionales trabajan al mismo nivel</strong>, sin jefaturas rígidas.
+          </p>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.35rem;">1. Instalación</h4>
+            <p style="font-size: 0.82rem; color: var(--text-soft);">Montaje físico, conexiones eléctricas seguras y adecuación de circuitos.</p>
+          </div>
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.35rem;">2. Configuración</h4>
+            <p style="font-size: 0.82rem; color: var(--text-soft);">Vinculación con Alexa, programación de rutinas y enlace con app móvil.</p>
+          </div>
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.35rem;">3. Mantenimiento</h4>
+            <p style="font-size: 0.82rem; color: var(--text-soft);">Diagnóstico preventivo, soporte técnico y atención rápida de garantías.</p>
+          </div>
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.35rem;">4. Atención y Ventas</h4>
+            <p style="font-size: 0.82rem; color: var(--text-soft);">Asesoría clara sin tecnicismos, cotizaciones y seguimiento postventa.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Talento Humano -->
+      <div class="tab-view" id="admtab-rh">
+        <div class="grid-3">
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.4rem;">Reclutamiento y Selección</h4>
+            <p style="font-size: 0.83rem; color: var(--text-soft);">
+              Vinculación directa con la <strong>Facultad de Ingeniería Eléctrica (UMSNH)</strong>. Evaluación en 4 pasos: perfil académico, entrevista de comunicación clara, prueba práctica de redes/circuitos y valoración final.
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.4rem;">Marco Legal, IMSS y Retiro</h4>
+            <p style="font-size: 0.83rem; color: var(--text-soft);">
+              Contratación bajo la <strong>Ley Federal del Trabajo (LFT)</strong>, inscripción obligatoria ante el <strong>IMSS</strong>, aportaciones al <strong>SAR / AFORE</strong> y acuerdos estrictos de confidencialidad sobre redes y accesos del cliente.
+            </p>
+          </div>
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.4rem;">Ética, Capacitación y OKRs</h4>
+            <p style="font-size: 0.83rem; color: var(--text-soft);">
+              Formación constante en domótica y energía solar. Desempeño medido con indicadores reales (% de entregas sin fallas, tiempos de respuesta) y metas <strong>OKR</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Dirección, Control y PDCA -->
+      <div class="tab-view" id="admtab-control">
+        <div class="grid-2">
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); margin-bottom: 0.5rem;">Dirección y Control Operativo</h4>
+            <ul class="bullet-clean">
+              <li><strong>Liderazgo participativo:</strong> Autoridad jurídica-racional con delegación directa en campo para resolver fallas al instante.</li>
+              <li><strong>Control preventivo:</strong> Pruebas de equipo en laboratorio antes de instalar, checklists y control de presupuestos.</li>
+              <li><strong>Control correctivo:</strong> Bitácora de garantías, diagrama de Pareto y análisis causa-raíz ante cualquier incidencia.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h4 style="color: #FF85C0; margin-bottom: 0.35rem;">Ciclo de Mejora Continua (PDCA)</h4>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Selecciona cada fase:</p>
+            <div class="pdca-pills">
+              <button type="button" class="pdca-step active" data-pdca="P">1. Planear</button>
+              <button type="button" class="pdca-step" data-pdca="H">2. Hacer</button>
+              <button type="button" class="pdca-step" data-pdca="V">3. Verificar</button>
+              <button type="button" class="pdca-step" data-pdca="A">4. Actuar</button>
+            </div>
+            <div id="pdcaBox" style="background: rgba(5,13,30,0.65); padding: 0.9rem; border-radius: 12px; font-size: 0.84rem; color: var(--text-soft); border: 1px solid rgba(0,245,212,0.25);">
+              <strong>Planear:</strong> Definir alcance técnico, materiales y objetivos de ahorro energético antes de iniciar cada proyecto.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. EQUIPO FUNDADOR (6 INGENIEROS UMSNH - FIE)
+       ===================================================================== -->
+  <section id="equipo">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Facultad de Ingeniería Eléctrica · UMSNH</span>
+        <h2>Equipo Fundador</h2>
+        <p>4 Ingenieros Electricistas y 2 Ingenieros Electrónicos respaldando cada instalación.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="eyebrow" style="margin-bottom: 0.45rem;">Ing. Eléctrica</span>
+          <h3 style="font-size: 1.05rem;">Juan Salvador Osorio Julián</h3>
+          <p style="font-size: 0.82rem; color: var(--text-soft); margin-top: 0.3rem;">Instalaciones eléctricas residenciales y adecuación segura de circuitos.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="margin-bottom: 0.45rem;">Ing. Eléctrica</span>
+          <h3 style="font-size: 1.05rem;">Josué Ramón Coria Villaseñor</h3>
+          <p style="font-size: 0.82rem; color: var(--text-soft); margin-top: 0.3rem;">Automatización de bombas hidráulicas, apagadores y pruebas de continuidad.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="margin-bottom: 0.45rem;">Ing. Eléctrica</span>
+          <h3 style="font-size: 1.05rem;">Joeth Osiris Ibarra Rojas</h3>
+          <p style="font-size: 0.82rem; color: var(--text-soft); margin-top: 0.3rem;">Eficiencia energética, optimización de consumo y mantenimiento preventivo.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="margin-bottom: 0.45rem;">Ing. Eléctrica</span>
+          <h3 style="font-size: 1.05rem;">Sergio Adrián Maldonado Pérez</h3>
+          <p style="font-size: 0.82rem; color: var(--text-soft); margin-top: 0.3rem;">Protecciones eléctricas, presupuestos, calidad técnica y atención al cliente.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow eyebrow-magenta" style="margin-bottom: 0.45rem;">Ing. Electrónica</span>
+          <h3 style="font-size: 1.05rem;">Jairo Jesús Damián Millán</h3>
+          <p style="font-size: 0.82rem; color: var(--text-soft); margin-top: 0.3rem;">Integración con Alexa, programación de rutinas y conectividad inalámbrica.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow eyebrow-magenta" style="margin-bottom: 0.45rem;">Ing. Electrónica</span>
+          <h3 style="font-size: 1.05rem;">Alejandro Martínez Flores</h3>
+          <p style="font-size: 0.82rem; color: var(--text-soft); margin-top: 0.3rem;">Interfaces digitales, gestión de OKRs en app móvil y soporte electrónico.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. CONTACTO Y FOOTER
+       ===================================================================== -->
+  <section id="contacto">
+    <div class="container">
+      <div class="card grid-2" style="align-items: center;">
+        <div>
+          <span class="eyebrow">Contacto Directo</span>
+          <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Cotiza tu proyecto sin compromiso</h2>
+          <p style="font-size: 0.9rem; color: var(--text-soft); margin-bottom: 1.25rem;">
+            Atención directa en Morelia, Michoacán. Te asesoramos de forma clara y honesta.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.92rem;">
+            <div>📞 <strong>Tel / WhatsApp:</strong> <a href="tel:4439637261" style="color: var(--cyan-neon); text-decoration: none;">443-963-7261</a></div>
+            <div>✉️ <strong>Correo:</strong> <a href="mailto:nook.technology@outlook.com" style="color: var(--cyan-neon); text-decoration: none;">nook.technology@outlook.com</a></div>
+            <div>🌐 <strong>Sitio Web:</strong> <span style="color: var(--cyan-neon);">www.nooktechnology.com</span></div>
+            <div>📍 <strong>Sede:</strong> Morelia, Michoacán, México</div>
+          </div>
+        </div>
+
+        <form id="footerForm" style="background: rgba(5, 13, 30, 0.65); padding: 1.35rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+          <div class="field">
+            <label for="fName">Nombre completo</label>
+            <input type="text" id="fName" class="input" required placeholder="Tu nombre" />
+          </div>
+          <div class="field">
+            <label for="fPhone">Teléfono / WhatsApp</label>
+            <input type="tel" id="fPhone" class="input" required placeholder="443-000-0000" />
+          </div>
+          <div class="field">
+            <label for="fGoal">¿Qué espacio deseas automatizar?</label>
+            <input type="text" id="fGoal" class="input" required placeholder="Casa, oficina, local comercial..." />
+          </div>
+          <button type="submit" class="btn btn-cyan" style="width: 100%;">Solicitar Asesoría</button>
+        </form>
+      </div>
+
+      <footer style="text-align: center; padding-top: 2rem; font-size: 0.8rem; color: var(--text-soft); opacity: 0.85;">
+        © 2026 Nook Technology S.A. de C.V. · Morelia, Michoacán · Tel: 443-963-7261 · nook.technology@outlook.com · www.nooktechnology.com
+      </footer>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODAL DE COTIZACIÓN RÁPIDA Y TOAST
+       ===================================================================== -->
+  <div class="modal-overlay" id="quoteModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-x" id="closeModal" aria-label="Cerrar">✕</button>
+      <span class="eyebrow">Cotización Rápida</span>
+      <h3 id="modalPkgName" style="font-size: 1.3rem; margin-bottom: 0.35rem;">Paquete</h3>
+      <div style="background: rgba(5,13,30,0.7); border: 1px solid rgba(0,245,212,0.35); padding: 0.75rem 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; margin: 0.75rem 0 1rem;">
+        <span style="font-size: 0.82rem; color: var(--text-soft);">Precio con instalación:</span>
+        <strong id="modalPkgPrice" style="font-size: 1.25rem; color: var(--cyan-neon);">$0.00 MXN</strong>
+      </div>
+
+      <form id="modalQuoteForm">
+        <div class="field">
+          <label for="qName">Tu Nombre</label>
+          <input type="text" id="qName" class="input" required placeholder="Ej. Ana García" />
+        </div>
+        <div class="field">
+          <label for="qPhone">WhatsApp / Teléfono</label>
+          <input type="tel" id="qPhone" class="input" required placeholder="443-000-0000" />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem;">
+          <button type="submit" class="btn btn-cyan">Agendar Instalación</button>
+          <button type="button" class="btn btn-magenta" id="btnSendWhatsApp">Enviar por WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <div style="color: var(--cyan-neon); font-weight: 900;">✓</div>
+    <div style="font-size: 0.82rem;">
+      <strong id="toastTitle" style="display: block; color: #FFF;">Listo</strong>
+      <span id="toastMsg" style="color: var(--text-soft);">Acción completada.</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       EXPEDIENTE EJECUTIVO Y CONTABLE BAJO DEMANDA (MODAL COMPLETO)
+       ===================================================================== -->
+  <div class="exec-overlay" id="execOverlay" role="dialog" aria-modal="true" aria-label="Expediente Ejecutivo y Contable">
+    <div class="exec-shell">
+      <div class="exec-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.25rem;">UMSNH · Facultad de Ingeniería Eléctrica · M.A. Irma Rangel Castro</span>
+          <h3 style="font-size: 1.2rem;">Expediente Ejecutivo, Contable y Administrativo — Nook Technology S.A. de C.V.</h3>
+        </div>
+        <button type="button" class="btn btn-glass" id="btnCloseExec" style="padding: 0.45rem 0.9rem;">✕ Cerrar</button>
+      </div>
+
+      <!-- Pestañas internas del Expediente -->
+      <div class="exec-nav" role="tablist">
+        <button type="button" class="exec-tab-btn active" data-exectab="finanzas">1. Estados Financieros Completos</button>
+        <button type="button" class="exec-tab-btn" data-exectab="inversion">2. Análisis, Punto de Equilibrio e Inversión</button>
+        <button type="button" class="exec-tab-btn magenta" data-exectab="foda">3. FODA Completo</button>
+        <button type="button" class="exec-tab-btn magenta" data-exectab="org">4. Organización y Organigramas</button>
+        <button type="button" class="exec-tab-btn magenta" data-exectab="rh">5. Integración RH y Dirección</button>
+        <button type="button" class="exec-tab-btn magenta" data-exectab="control">6. Control Operativo y PDCA</button>
+      </div>
+
+      <div class="exec-body">
+        <!-- PANEL 1: ESTADOS FINANCIEROS COMPLETOS (CONTABILIDAD.PDF) -->
+        <div class="exec-panel active" id="execpanel-finanzas">
+          <div class="grid-2">
+            <!-- Balance General Completo -->
+            <div class="card">
+              <span class="eyebrow">01 Dic 2026 al 01 Ene 2027</span>
+              <h4 style="font-size: 1.08rem; color: var(--cyan-neon); margin-bottom: 0.75rem;">Balance General Detallado</h4>
+              <table class="fin-table">
+                <tbody>
+                  <tr><td colspan="2" style="color: var(--cyan-neon); font-weight: 800;">ACTIVO CIRCULANTE</td></tr>
+                  <tr><td>Bancos</td><td class="num">$1,500.00</td></tr>
+                  <tr><td>Caja</td><td class="num">$5,000.00</td></tr>
+                  <tr><td>Materiales (Inventario inicial disponible)</td><td class="num">$850.00</td></tr>
+                  <tr><td>Clientes (Cuentas por cobrar)</td><td class="num">$1,850.00</td></tr>
+                  <tr><td><strong>Subtotal Activo Circulante</strong></td><td class="num"><strong>$9,200.00</strong></td></tr>
+
+                  <tr><td colspan="2" style="color: var(--cyan-neon); font-weight: 800; padding-top: 0.85rem;">ACTIVO FIJO Y DIFERIDO</td></tr>
+                  <tr><td>Herramientas y Equipo</td><td class="num">$2,870.00</td></tr>
+                  <tr><td>Mobiliario</td><td class="num">$7,300.00</td></tr>
+                  <tr><td>Equipo de Cómputo</td><td class="num">$22,500.00</td></tr>
+                  <tr><td>Activo Diferido (Pagos Anticipados)</td><td class="num">$1,250.00</td></tr>
+                  <tr class="total"><td>TOTAL DE ACTIVOS</td><td class="num">$43,120.00</td></tr>
+
+                  <tr><td colspan="2" style="color: #FF85C0; font-weight: 800; padding-top: 0.85rem;">PASIVOS Y CAPITAL CONTABLE</td></tr>
+                  <tr><td>Pasivo Circulante (Proveedores, Acreedores, Doc. por pagar)</td><td class="num">$0.00</td></tr>
+                  <tr><td>Pasivo Fijo (Préstamos bancarios a largo plazo)</td><td class="num">$0.00</td></tr>
+                  <tr><td>Pasivo Diferido (Anticipo a Clientes)</td><td class="num">$1,250.00</td></tr>
+                  <tr><td><strong>Total de Pasivos</strong></td><td class="num"><strong>$1,250.00</strong></td></tr>
+                  <tr><td><strong>Capital Contable</strong></td><td class="num"><strong>$41,870.00</strong></td></tr>
+                  <tr class="total"><td>TOTAL PASIVO + CAPITAL</td><td class="num">$43,120.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Estado de Resultados Completo -->
+            <div class="card">
+              <span class="eyebrow eyebrow-magenta">01 Dic 2026 al 01 Ene 2027</span>
+              <h4 style="font-size: 1.08rem; color: #FF85C0; margin-bottom: 0.75rem;">Estado de Resultados Detallado</h4>
+              <table class="fin-table">
+                <tbody>
+                  <tr><td>Ventas brutas de dispositivos</td><td class="num">$14,739.00</td></tr>
+                  <tr><td>(-) Devoluciones sobre ventas</td><td class="num">-$1,430.00</td></tr>
+                  <tr><td>(-) Descuentos sobre ventas</td><td class="num">-$7,839.00</td></tr>
+                  <tr><td><strong>Ventas netas</strong></td><td class="num"><strong>$5,470.00</strong></td></tr>
+                  <tr><td>(+) Ingresos por instalaciones (8 proyectos × $2,500.00)</td><td class="num">$20,000.00</td></tr>
+                  <tr class="total"><td>INGRESOS NETOS (Base 100%)</td><td class="num">$25,470.00</td></tr>
+
+                  <tr><td>Inventario inicial ($350) + Compras ($3,200) - Dev. ($2,350) + Gastos compra ($720) - Inv. final ($350) + Config. externa Alexa ($600)</td><td class="num">-$1,570.00</td></tr>
+                  <tr><td><strong>Utilidad bruta (93.8%)</strong></td><td class="num"><strong>$23,900.00</strong></td></tr>
+
+                  <tr><td>(-) Gastos de venta ($3,200.00) + Gastos administrativos ($810.00)</td><td class="num">-$4,010.00</td></tr>
+                  <tr><td><strong>Utilidad de operación (78.1%)</strong></td><td class="num"><strong>$19,890.00</strong></td></tr>
+                  <tr><td>(-) Otros gastos (Transporte y comidas)</td><td class="num">-$620.00</td></tr>
+                  <tr><td><strong>Utilidad antes de impuestos</strong></td><td class="num"><strong>$19,270.00</strong></td></tr>
+                  <tr><td>(-) ISR estimado (30%)</td><td class="num">-$5,781.00</td></tr>
+                  <tr class="total"><td>UTILIDAD NETA PROVISIONAL (53.0%)</td><td class="num">$13,489.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: PORCIENTOS INTEGRALES, PUNTO DE EQUILIBRIO, INVERSIÓN Y PRESUPUESTO -->
+        <div class="exec-panel" id="execpanel-inversion">
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <!-- Diagnóstico de Porcientos Integrales -->
+            <div class="card">
+              <span class="eyebrow">Diagnóstico Financiero</span>
+              <h4 style="font-size: 1.05rem; color: var(--cyan-neon); margin-bottom: 0.5rem;">Porcientos Integrales y Áreas de Atención</h4>
+              <p style="font-size: 0.82rem; color: var(--text-soft); margin-bottom: 0.75rem;">
+                Tomando como base los <strong>Ingresos Netos ($25,470.00 = 100%)</strong> con la fórmula <em>Porcentaje = (Cuenta / Ingresos Netos) × 100</em>:
+              </p>
+              <ul class="bullet-clean">
+                <li><strong>Control de descuentos ($7,839.00):</strong> Representan el 30.8% respecto a ingresos netos; se optimizarán promoviendo paquetes integrales de valor en lugar de descuentos excesivos.</li>
+                <li><strong>Fortalecimiento de inventario ($850.00):</strong> Incrementar stock de apagadores, focos, conectores y Alexa para evitar compras reactivas por pedido.</li>
+                <li><strong>Administración del capital de trabajo:</strong> Asignar liquidez de caja ($5,000) y bancos ($1,500) bajo presupuesto para evitar dinero ocioso o falta de stock.</li>
+              </ul>
+            </div>
+
+            <!-- Calculadora Interactiva de Punto de Equilibrio -->
+            <div class="card">
+              <span class="eyebrow eyebrow-magenta">Simulador Financiero</span>
+              <h4 style="font-size: 1.05rem; color: #FF85C0; margin-bottom: 0.5rem;">Calculadora de Punto de Equilibrio</h4>
+              <p style="font-size: 0.8rem; color: var(--text-soft); margin-bottom: 0.75rem;">
+                Fórmulas: <strong>PE (unidades) = CF / (PV - CV)</strong> &nbsp;|&nbsp; <strong>PE ($) = CF / [1 - (CV / PV)]</strong>
+              </p>
+              <div class="be-grid">
+                <div>
+                  <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Costos Fijos (CF MXN)</label>
+                  <input type="number" id="beCF" class="input" value="4630" min="500" step="100" />
+                </div>
+                <div>
+                  <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Precio Paquete (PV MXN)</label>
+                  <input type="number" id="bePV" class="input" value="2800" min="500" step="50" />
+                </div>
+                <div>
+                  <label style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Costo Variable/Paq (CV)</label>
+                  <input type="number" id="beCV" class="input" value="850" min="100" step="50" />
+                </div>
+              </div>
+              <div class="be-result">
+                <div>
+                  <small style="font-size: 0.74rem; color: var(--text-soft); display: block;">Punto de Equilibrio (Unidades)</small>
+                  <strong id="beUnitsOut" style="font-size: 1.45rem; color: var(--cyan-neon);">3 paquetes</strong>
+                </div>
+                <div>
+                  <small style="font-size: 0.74rem; color: var(--text-soft); display: block;">Punto de Equilibrio (Ventas MXN)</small>
+                  <strong id="bePesosOut" style="font-size: 1.45rem; color: #FF85C0;">$6,648.18 MXN</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plan de Inversión (~$41,870) y Presupuesto Maestro -->
+          <div class="grid-2">
+            <div class="card">
+              <h4 style="font-size: 1.05rem; color: var(--cyan-neon); margin-bottom: 0.6rem;">Distribución de la Inversión Necesaria (~$41,870.00 MXN)</h4>
+              <ul class="bullet-clean">
+                <li><strong>1. Fortalecimiento de inventario:</strong> Apagadores, conectores, focos inteligentes y asistentes virtuales de alta rotación.</li>
+                <li><strong>2. Herramientas y materiales:</strong> Equipo de medición eléctrica, accesorios y componentes para instalaciones certificadas.</li>
+                <li><strong>3. Desarrollo y mantenimiento de App:</strong> Interfaz móvil sencilla, compatibilidad y gestión de OKRs para usuarios.</li>
+                <li><strong>4. Publicidad y promoción digital:</strong> Campañas enfocadas en ahorro y seguridad sin depender de descuentos altos.</li>
+                <li><strong>5. Operación y transporte:</strong> Traslado de ingenieros, herramientas y soporte técnico postventa en sitio.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h4 style="font-size: 1.05rem; color: #FF85C0; margin-bottom: 0.6rem;">Presupuesto Maestro de la Organización</h4>
+              <ul class="bullet-clean">
+                <li><strong>A. Presupuesto Operativo:</strong>
+                  <br>• <em>Ventas:</em> Unidades estimadas × Precio de venta ($2,800 paquete base y kits promocionales).
+                  <br>• <em>Compras e Inventarios:</em> Abastecimiento inteligente sin capital inmovilizado.
+                  <br>• <em>Costos de Instalación y Operación:</em> Mano de obra directa, materiales, publicidad, transporte e internet.
+                </li>
+                <li style="margin-top: 0.45rem;"><strong>B. Presupuesto Financiero:</strong>
+                  <br>• <em>Presupuesto de Efectivo:</em> Control de entradas por ventas/instalaciones vs. pagos a proveedores para garantizar liquidez.
+                  <br>• <em>Estados Financieros Presupuestados:</em> Proyección mensual de Balance General y Estado de Resultados.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: FODA COMPLETO -->
+        <div class="exec-panel" id="execpanel-foda">
+          <div class="grid-2">
+            <div class="card" style="border-left: 4px solid var(--cyan-neon);">
+              <h4 style="color: var(--cyan-neon); margin-bottom: 0.6rem;">Fortalezas</h4>
+              <ul class="bullet-clean">
+                <li>Personal técnico especializado (4 Ing. Electricistas y 2 Ing. Electrónicos).</li>
+                <li>Servicio integral: diseño, instalación, aplicación móvil y mantenimiento.</li>
+                <li>Paquetes escalonados (básico, estándar y premium) adaptados a cada presupuesto.</li>
+                <li>Instalación en hogares, locales y empresas ya construidas sin obras invasivas.</li>
+                <li>Tecnología actual (WiFi, comandos de voz Alexa, monitoreo remoto) y garantía por escrito.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #38BDF8;">
+              <h4 style="color: #38BDF8; margin-bottom: 0.6rem;">Oportunidades</h4>
+              <ul class="bullet-clean">
+                <li>Crecimiento sostenido del mercado de dispositivos inteligentes en hogares y comercios.</li>
+                <li>Demanda creciente de seguridad residencial y eficiencia energética (ahorro de luz).</li>
+                <li>Posicionamiento ágil mediante canales digitales (WhatsApp, sitio web y redes sociales).</li>
+                <li>Alianzas estratégicas con constructoras, arquitectos e inmobiliarias locales.</li>
+                <li>Acceso a programas de apoyo a PYMES y capacitación técnica en Michoacán.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #FF85C0;">
+              <h4 style="color: #FF85C0; margin-bottom: 0.6rem;">Debilidades</h4>
+              <ul class="bullet-clean">
+                <li>Marca nueva en etapa de posicionamiento inicial sin historial crediticio amplio.</li>
+                <li>Capital limitado para inventario masivo y campañas publicitarias tradicionales.</li>
+                <li>Dependencia de dispositivos importados y proveedores especializados.</li>
+                <li>Manuales operativos en constante estandarización y dependencia de vehículo/herramienta en campo.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--magenta-neon);">
+              <h4 style="color: var(--magenta-neon); margin-bottom: 0.6rem;">Amenazas</h4>
+              <ul class="bullet-clean">
+                <li>Competencia de grandes cadenas de electrónica y empresas tradicionales de seguridad.</li>
+                <li>Inflación, tipo de cambio o retrasos logísticos en componentes electrónicos importados.</li>
+                <li>Obsolescencia tecnológica rápida en protocolos IoT.</li>
+                <li>Riesgo de daño o robo de herramienta durante servicios externos en campo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: ORGANIZACIÓN Y ORGANIGRAMAS -->
+        <div class="exec-panel" id="execpanel-org">
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <!-- Organigrama Vertical -->
+            <div class="card">
+              <span class="eyebrow">Diseño Vertical</span>
+              <h4 style="font-size: 1.02rem; margin-bottom: 0.75rem;">Estructura Colaborativa de Socios</h4>
+              <div class="org-box">
+                <strong style="color: var(--cyan-neon);">Asamblea de 6 Socios Fundadores</strong>
+                <div style="font-size: 0.76rem; color: var(--text-soft);">Toma de decisiones estratégicas, inversiones y compras conjuntas</div>
+              </div>
+              <div class="org-line-v"></div>
+              <div class="org-box" style="border-color: var(--magenta-neon);">
+                <strong style="color: #FF85C0;">Equipo Técnico Multidisciplinario</strong>
+                <div style="font-size: 0.76rem; color: var(--text-soft);">4 Ingenieros Electricistas + 2 Ingenieros Electrónicos (UMSNH)</div>
+              </div>
+              <div class="org-line-v"></div>
+              <div class="org-box">
+                <strong style="color: #FFF;">4 Áreas Operativas Coordinadas</strong>
+                <div style="font-size: 0.76rem; color: var(--text-soft);">Instalación · Configuración · Mantenimiento · Atención y Ventas</div>
+              </div>
+            </div>
+
+            <!-- Organigrama Horizontal -->
+            <div class="card">
+              <span class="eyebrow eyebrow-magenta">Diseño Horizontal</span>
+              <h4 style="font-size: 1.02rem; margin-bottom: 0.75rem;">Mismo Nivel Funcional (Sin Burocracia)</h4>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem;">
+                <div class="org-box" style="text-align: left;">
+                  <strong style="color: var(--cyan-neon); font-size: 0.85rem;">Instalación</strong>
+                  <p style="font-size: 0.76rem; color: var(--text-soft); margin-top: 0.25rem;">Colocación física, cableado y adecuaciones eléctricas seguras.</p>
+                </div>
+                <div class="org-box" style="text-align: left;">
+                  <strong style="color: var(--cyan-neon); font-size: 0.85rem;">Configuración</strong>
+                  <p style="font-size: 0.76rem; color: var(--text-soft); margin-top: 0.25rem;">Enlace con Alexa, rutinas de voz y control desde app móvil.</p>
+                </div>
+                <div class="org-box" style="text-align: left;">
+                  <strong style="color: #FF85C0; font-size: 0.85rem;">Mantenimiento</strong>
+                  <p style="font-size: 0.76rem; color: var(--text-soft); margin-top: 0.25rem;">Revisión preventiva, diagnóstico de fallas y garantías.</p>
+                </div>
+                <div class="org-box" style="text-align: left;">
+                  <strong style="color: #FF85C0; font-size: 0.85rem;">Atención y Ventas</strong>
+                  <p style="font-size: 0.76rem; color: var(--text-soft); margin-top: 0.25rem;">Asesoría clara sin tecnicismos, cotizaciones y seguimiento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 5: INTEGRACIÓN DE RH Y DIRECCIÓN -->
+        <div class="exec-panel" id="execpanel-rh">
+          <div class="grid-2">
+            <div class="card">
+              <span class="eyebrow">9 Etapas de Integración de RH</span>
+              <h4 style="font-size: 1.05rem; color: var(--cyan-neon); margin-bottom: 0.6rem;">Talento Humano, Legalidad y Retiro</h4>
+              <ul class="bullet-clean">
+                <li><strong>1. Planeación RH:</strong> Base inicial de 6 socios; expansión futura en técnicos instaladores, desarrolladores móviles y soporte.</li>
+                <li><strong>2. Reclutamiento:</strong> Vinculación con egresados de la <strong>FIE - UMSNH</strong>, medios digitales y recomendaciones técnicas.</li>
+                <li><strong>3. Selección (4 etapas):</strong> Revisión curricular, entrevista de comunicación sencilla, prueba práctica de circuitos/redes y valoración final.</li>
+                <li><strong>4. Contratación:</strong> Contrato individual bajo <strong>Ley Federal del Trabajo (LFT)</strong>, afiliación al <strong>IMSS</strong> y cláusulas de confidencialidad de redes/accesos.</li>
+                <li><strong>5. Inducción:</strong> Filosofía cercana al cliente y dominio técnico de apagadores, focos, bombas, Alexa y app.</li>
+                <li><strong>6-8. Evaluación (OKRs), Capacitación y Ética:</strong> Medición de entregas sin fallas, actualización en domótica/solar y privacidad absoluta de datos.</li>
+                <li><strong>9. Plan de Retiro:</strong> Aportaciones al sistema de seguridad social, <strong>SAR / AFORE</strong> y esquemas futuros de ahorro voluntario.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <span class="eyebrow eyebrow-magenta">Dirección Gerencial</span>
+              <h4 style="font-size: 1.05rem; color: #FF85C0; margin-bottom: 0.6rem;">Liderazgo, Decisiones y Comunicación</h4>
+              <ul class="bullet-clean">
+                <li><strong>Autoridad y Delegación:</strong> Autoridad jurídica-racional con delegación operativa directa a los ingenieros responsables en campo.</li>
+                <li><strong>Toma de Decisiones (3 niveles):</strong>
+                  <br>• <em>Rutina:</em> Instalación de paquetes promocionales y cupones.
+                  <br>• <em>Adaptación:</em> Personalización de bombas, seguridad o clima por inmueble.
+                  <br>• <em>Innovadoras:</em> Interfaces de OKRs en la App y alianzas con startups.
+                </li>
+                <li><strong>Comunicación Dual:</strong> Informal cara a cara para resolver fallas al instante; formal mediante registros digitales, WhatsApp y correo.</li>
+                <li><strong>Liderazgo y Motivación:</strong> Estilo participativo basado en logros técnicos, impacto energético positivo e incentivos vinculados a resultados.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 6: CONTROL OPERATIVO Y TABLAS -->
+        <div class="exec-panel" id="execpanel-control">
+          <div class="grid-2" style="margin-bottom: 1.25rem;">
+            <div class="card">
+              <h4 style="color: var(--cyan-neon); font-size: 1rem; margin-bottom: 0.5rem;">Control Preventivo vs. Correctivo</h4>
+              <ul class="bullet-clean">
+                <li><strong>Preventivo:</strong> Prueba de dispositivos en laboratorio antes de salir, verificación de herramienta, presupuestos y protocolos eléctricos seguros.</li>
+                <li><strong>Correctivo:</strong> Reparación/reemplazo inmediato ante fallas, análisis de desviaciones de gasto, diagrama de Pareto y diagrama causa-efecto.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="color: #FF85C0; font-size: 1rem; margin-bottom: 0.5rem;">Herramientas de Análisis de Resultados</h4>
+              <ul class="bullet-clean">
+                <li>Diagramas de flujo de atención (cotización → entrega).</li>
+                <li>Listas de verificación (checklists) técnicas antes de entregar cada obra.</li>
+                <li>Gráficas mensuales de ingresos, gastos y satisfacción del cliente.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="color: var(--cyan-neon); font-size: 1.05rem; margin-bottom: 0.75rem;">Matriz de Indicadores de Control y Registros Operativos</h4>
+            <div style="overflow-x: auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Indicador / Registro</th>
+                    <th>Meta y Contenido</th>
+                    <th>Frecuencia</th>
+                    <th>Responsable</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Registro de Ventas y Cotizaciones</strong></td><td>Datos del cliente, servicio, materiales y precio acordado</td><td>Por servicio</td><td>Administración</td></tr>
+                  <tr><td><strong>Control de Gastos e Ingresos</strong></td><td>Dinero recibido, compras y respeto al presupuesto disponible</td><td>Cada compra / Anual</td><td>Administración</td></tr>
+                  <tr><td><strong>Control de Materiales</strong></td><td>Entradas, salidas y stock disponible de dispositivos inteligentes</td><td>Cada movimiento</td><td>Administración</td></tr>
+                  <tr><td><strong>Orden de Servicio y Herramientas</strong></td><td>Tipo de instalación, dirección, estado y mantenimiento de equipo</td><td>Por obra / Mensual</td><td>Gerencia General</td></tr>
+                  <tr><td><strong>Calidad y Registro de Instalaciones</strong></td><td>Pruebas de funcionamiento y conectividad antes de entrega</td><td>Por instalación</td><td>Depto. Instalaciones</td></tr>
+                  <tr><td><strong>Cumplimiento de Entregas</strong></td><td>Terminar cada proyecto en la fecha comprometida con el cliente</td><td>Por proyecto</td><td>Gerencia General</td></tr>
+                  <tr><td><strong>Satisfacción del Cliente</strong></td><td>Encuesta postventa sobre claridad, trato y funcionamiento</td><td>Después de servicio</td><td>Administración</td></tr>
+                  <tr><td><strong>Atención de Garantías</strong></td><td>Bitácora de reportes, diagnósticos y solución definitiva</td><td>Por reporte</td><td>Depto. Mantenimiento</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT PURO Y SEGURO (100% FUNCIONAL)
+       ===================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      /* 1. Datos de los 6 Paquetes Promocionales (Diapositiva 11) */
+      const packages = [
+        { id: 1, name: "Paquete #1", type: "alexa", badge: "CON ALEXA Y EL -20%", oldPrice: 2050, price: 1640, features: ["Asistente Amazon Alexa incluido", "Iluminación inteligente + App", "Instalación y configuración"] },
+        { id: 2, name: "Paquete #2", type: "alexa", badge: "CON ALEXA Y EL -20%", oldPrice: 2150, price: 1720, features: ["Asistente Amazon Alexa incluido", "Apagadores y conectores WiFi", "Rutinas de ahorro energético"] },
+        { id: 3, name: "Paquete #3", type: "alexa", badge: "CON ALEXA Y EL -20%", oldPrice: 2500, price: 1999, features: ["Asistente Amazon Alexa incluido", "Automatización multi-zona", "Instalación completa y garantía"] },
+        { id: 4, name: "Paquete #4", type: "noalexa", badge: "SIN ALEXA Y EL -20%", oldPrice: 1300, price: 1040, features: ["Control 24/7 desde celular", "Apagadores y conectores WiFi", "Instalación eléctrica incluida"] },
+        { id: 5, name: "Paquete #5", type: "noalexa", badge: "SIN ALEXA Y EL -20%", oldPrice: 850, price: 680, features: ["Kit de inicio hogar inteligente", "Control remoto de iluminación", "Instalación y configuración"] },
+        { id: 6, name: "Paquete #6", type: "noalexa", badge: "SIN ALEXA Y EL -20%", oldPrice: 950, price: 760, features: ["Automatización de luz o equipo", "Programación de horarios", "Compatible con Alexa / Google"] }
+      ];
+
+      let currentFilter = "all";
+      let couponApplied = false;
+      let selectedPkgForModal = { name: "Paquete Completo 3 en 1", price: 2800 };
+
+      /* Notificaciones Toast */
+      let toastTimer = null;
+      function notify(title, msg) {
+        const el = document.getElementById("toast");
+        document.getElementById("toastTitle").textContent = title;
+        document.getElementById("toastMsg").textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 4000);
+      }
+
+      /* Renderizado de Paquetes */
+      function renderPackages() {
+        const grid = document.getElementById("packagesGrid");
+        grid.innerHTML = "";
+
+        const filtered = packages.filter(function (p) {
+          return currentFilter === "all" || p.type === currentFilter;
+        });
+
+        filtered.forEach(function (pkg) {
+          const finalPrice = couponApplied ? Math.max(0, pkg.price - 300) : pkg.price;
+          const card = document.createElement("div");
+          card.className = "card pkg-item";
+
+          const bullets = pkg.features.map(function (f) { return "<li>" + f + "</li>"; }).join("");
+
+          card.innerHTML =
+            '<div>' +
+              '<span class="pkg-badge ' + (pkg.type === "alexa" ? "badge-alexa" : "badge-noalexa") + '">' + pkg.badge + '</span>' +
+              '<h3 style="font-size: 1.2rem;">' + pkg.name + '</h3>' +
+              '<div style="font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; margin-top: 0.25rem;">$' + pkg.oldPrice.toLocaleString("es-MX") + '.00 MXN (-20%' + (couponApplied ? " + -$300 Cupón" : "") + ')</div>' +
+              '<div style="font-size: 1.85rem; font-weight: 900; color: #FFF; margin: 0.15rem 0;">$' + finalPrice.toLocaleString("es-MX") + '.00 <small style="font-size:0.78rem; color:var(--cyan-neon);">MXN</small></div>' +
+              '<ul class="pkg-bullets">' + bullets + '</ul>' +
+            '</div>' +
+            '<button type="button" class="btn ' + (pkg.type === "alexa" ? "btn-cyan" : "btn-glass") + ' btn-quote-pkg" data-name="' + pkg.name + ' (' + pkg.badge + ')" data-price="' + finalPrice + '">Cotizar este paquete</button>';
+
+          grid.appendChild(card);
+        });
+
+        document.querySelectorAll(".btn-quote-pkg").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openModal(this.getAttribute("data-name"), Number(this.getAttribute("data-price")));
+          });
+        });
+      }
+
+      /* 2. Filtros Con Alexa / Sin Alexa / Todos */
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = this.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          this.classList.add("active");
+          renderPackages();
+        });
+      });
+
+      /* 3. Interruptor Cupón -$300.00 MXN */
+      const couponSwitch = document.getElementById("couponSwitch");
+      const couponLabel = document.getElementById("couponLabel");
+      couponSwitch.addEventListener("click", function () {
+        couponApplied = !couponApplied;
+        couponSwitch.classList.toggle("on", couponApplied);
+        if (couponApplied) {
+          couponLabel.textContent = "🎟️ Cupón -$300 APLICADO";
+          couponLabel.style.color = "#00F5D4";
+          notify("Cupón de $300.00 MXN aplicado", "Todos los paquetes muestran su precio final con descuento.");
+        } else {
+          couponLabel.textContent = "🎟️ Cupón -$300.00 MXN";
+          couponLabel.style.color = "#FFFFFF";
+        }
+        renderPackages();
+      });
+
+      /* 4. Simulador Interactivo de Hogar Inteligente */
+      const simState = { light: true, climate: true, pump: false, alarm: true };
+
+      function refreshSim() {
+        let watts = 15;
+        if (simState.light) watts += 40;
+        if (simState.climate) watts += 65;
+        if (simState.pump) watts += 360;
+        if (simState.alarm) watts += 20;
+
+        document.getElementById("simWatts").textContent = watts + " W";
+        const pct = simState.pump ? 18 : 26;
+        const mxn = simState.pump ? 290 : 420;
+        document.getElementById("simSave").textContent = "$" + mxn + " MXN (" + pct + "%)";
+      }
+
+      function bindTile(tileId, stateId, subId, key, onTxt, offTxt) {
+        document.getElementById(tileId).addEventListener("click", function () {
+          simState[key] = !simState[key];
+          this.classList.toggle("active", simState[key]);
+          document.getElementById(stateId).textContent = simState[key] ? "ON" : "OFF";
+          document.getElementById(subId).textContent = simState[key] ? onTxt : offTxt;
+          refreshSim();
+        });
+      }
+
+      bindTile("tileLight", "stLight", "subLight", "light", "Escena cálida 70%", "Apagada · 0W");
+      bindTile("tileClimate", "stClimate", "subClimate", "climate", "23°C Automático", "Modo espera");
+      bindTile("tilePump", "stPump", "subPump", "pump", "Llenando tinaco...", "Tinaco al 90%");
+      bindTile("tileAlarm", "stAlarm", "subAlarm", "alarm", "Perímetro activo", "Desarmada en casa");
+
+      const commands = [
+        "🎙️ “Alexa, activa modo ahorro nocturno”",
+        "🎙️ “Alexa, enciende la bomba de agua 15 min”",
+        "🎙️ “Alexa, apaga todas las luces”",
+        "🎙️ “Alexa, activa cámaras de seguridad”"
+      ];
+      let cmdIndex = 0;
+      document.getElementById("btnAlexaTest").addEventListener("click", function () {
+        cmdIndex = (cmdIndex + 1) % commands.length;
+        document.getElementById("alexaText").textContent = commands[cmdIndex];
+        notify("Comando de voz Alexa", "Rutina inteligente ejecutada al instante.");
+      });
+
+      /* 5. Pestañas Finanzas y Administración */
+      function setupTabs(triggerAttr, prefix) {
+        document.querySelectorAll("[" + triggerAttr + "]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const target = this.getAttribute(triggerAttr);
+            document.querySelectorAll("[" + triggerAttr + "]").forEach(function (b) { b.classList.remove("active"); });
+            this.classList.add("active");
+
+            document.querySelectorAll("[id^='" + prefix + "-']").forEach(function (panel) {
+              panel.classList.remove("active");
+            });
+            document.getElementById(prefix + "-" + target).classList.add("active");
+          });
+        });
+      }
+      setupTabs("data-fintab", "fintab");
+      setupTabs("data-admtab", "admtab");
+
+      /* 6. Ciclo PDCA Interactivo */
+      const pdcaData = {
+        P: "<strong>Planear:</strong> Definir alcance técnico, materiales y objetivos de ahorro energético antes de iniciar cada proyecto.",
+        H: "<strong>Hacer:</strong> Ejecutar la instalación eléctrica y configuración de Alexa siguiendo protocolos de seguridad.",
+        V: "<strong>Verificar:</strong> Comprobar conectividad, funcionamiento en app y satisfacción del cliente antes de entregar.",
+        A: "<strong>Actuar:</strong> Aplicar mejoras continuas en tiempos, proveedores y procesos a partir de los resultados obtenidos."
+      };
+      document.querySelectorAll(".pdca-step").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".pdca-step").forEach(function (b) { b.classList.remove("active"); });
+          this.classList.add("active");
+          document.getElementById("pdcaBox").innerHTML = pdcaData[this.getAttribute("data-pdca")];
+        });
+      });
+
+      /* 7. Selector de Perfil de Lectura (Header) */
+      document.querySelectorAll(".profile-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const mode = this.getAttribute("data-mode");
+          document.querySelectorAll(".profile-btn").forEach(function (b) { b.classList.remove("active"); });
+          this.classList.add("active");
+
+          const hogares = document.querySelectorAll(".sec-hogares");
+          const inversores = document.querySelectorAll(".sec-inversores");
+
+          if (mode === "all") {
+            hogares.forEach(function (s) { s.style.display = "block"; });
+            inversores.forEach(function (s) { s.style.display = "block"; });
+          } else if (mode === "hogares") {
+            hogares.forEach(function (s) { s.style.display = "block"; });
+            inversores.forEach(function (s) { s.style.display = "none"; });
+          } else if (mode === "inversores") {
+            hogares.forEach(function (s) { s.style.display = "none"; });
+            inversores.forEach(function (s) { s.style.display = "block"; });
+          }
+        });
+      });
+
+      /* 8. Menú Móvil */
+      const mobileMenu = document.getElementById("mobileMenu");
+      document.getElementById("mobileToggle").addEventListener("click", function () {
+        mobileMenu.classList.toggle("open");
+      });
+      mobileMenu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { mobileMenu.classList.remove("open"); });
+      });
+
+      /* 9. Modal de Cotización, WhatsApp y Formularios */
+      const quoteModal = document.getElementById("quoteModal");
+      function openModal(name, price) {
+        selectedPkgForModal = { name: name, price: price };
+        document.getElementById("modalPkgName").textContent = name;
+        document.getElementById("modalPkgPrice").textContent = "$" + Number(price).toLocaleString("es-MX") + ".00 MXN";
+        quoteModal.classList.add("open");
+      }
+
+      document.querySelectorAll("[data-quote]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openModal(this.getAttribute("data-quote"), Number(this.getAttribute("data-price")));
+        });
+      });
+
+      document.getElementById("closeModal").addEventListener("click", function () {
+        quoteModal.classList.remove("open");
+      });
+
+      quoteModal.addEventListener("click", function (e) {
+        if (e.target === quoteModal) quoteModal.classList.remove("open");
+      });
+
+      document.getElementById("modalQuoteForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const client = document.getElementById("qName").value;
+        quoteModal.classList.remove("open");
+        this.reset();
+        notify("¡Solicitud enviada, " + client + "!", "Un ingeniero de Nook Technology te contactará pronto por " + selectedPkgForModal.name + ".");
+      });
+
+      document.getElementById("btnSendWhatsApp").addEventListener("click", function () {
+        const client = document.getElementById("qName").value || "Cliente interesado";
+        const text = encodeURIComponent("Hola Nook Technology, soy " + client + ". Me interesa cotizar: " + selectedPkgForModal.name + " ($" + selectedPkgForModal.price + " MXN).");
+        window.open("https://wa.me/524439637261?text=" + text, "_blank");
+      });
+
+      document.getElementById("footerForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("fName").value;
+        this.reset();
+        notify("¡Mensaje enviado, " + name + "!", "Nos comunicaremos contigo al teléfono registrado.");
+      });
+
+      /* 10. Expediente Ejecutivo Bajo Demanda (Modal Completo + Punto de Equilibrio) */
+      const execOverlay = document.getElementById("execOverlay");
+
+      function openExecModal(tabKey) {
+        execOverlay.classList.add("open");
+        if (tabKey) {
+          activateExecTab(tabKey);
+        }
+      }
+
+      function activateExecTab(tabKey) {
+        document.querySelectorAll(".exec-tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-exectab") === tabKey);
+        });
+        document.querySelectorAll(".exec-panel").forEach(function (panel) {
+          panel.classList.toggle("active", panel.id === "execpanel-" + tabKey);
+        });
+      }
+
+      document.getElementById("btnOpenExecHeader").addEventListener("click", function () {
+        openExecModal("finanzas");
+      });
+
+      document.getElementById("btnOpenExecMobile").addEventListener("click", function () {
+        mobileMenu.classList.remove("open");
+        openExecModal("finanzas");
+      });
+
+      document.querySelectorAll("[data-open-exec]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openExecModal(this.getAttribute("data-open-exec"));
+        });
+      });
+
+      document.querySelectorAll(".exec-tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activateExecTab(this.getAttribute("data-exectab"));
+        });
+      });
+
+      document.getElementById("btnCloseExec").addEventListener("click", function () {
+        execOverlay.classList.remove("open");
+      });
+
+      execOverlay.addEventListener("click", function (e) {
+        if (e.target === execOverlay) {
+          execOverlay.classList.remove("open");
+        }
+      });
+
+      /* Calculadora Interactiva de Punto de Equilibrio (PE = CF / (PV - CV)) */
+      function calcBreakEven() {
+        const cf = parseFloat(document.getElementById("beCF").value) || 0;
+        const pv = parseFloat(document.getElementById("bePV").value) || 0;
+        const cv = parseFloat(document.getElementById("beCV").value) || 0;
+        const margin = pv - cv;
+
+        if (margin <= 0 || pv <= 0) {
+          document.getElementById("beUnitsOut").textContent = "Revisar PV > CV";
+          document.getElementById("bePesosOut").textContent = "$0.00 MXN";
+          return;
+        }
+
+        const peUnits = Math.ceil(cf / margin);
+        const pePesos = cf / (1 - (cv / pv));
+
+        document.getElementById("beUnitsOut").textContent = peUnits + (peUnits === 1 ? " paquete" : " paquetes");
+        document.getElementById("bePesosOut").textContent = "$" + pePesos.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN";
+      }
+
+      ["beCF", "bePV", "beCV"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calcBreakEven);
+      });
+
+      /* Inicializar vistas */
+      renderPackages();
+      refreshSim();
+      calcBreakEven();
+    });
+  </script>
+</body>
+</html>
